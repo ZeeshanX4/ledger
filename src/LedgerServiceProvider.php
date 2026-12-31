@@ -5,7 +5,6 @@ namespace Ledger;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\ServiceProvider;
 use Ledger\Contracts\DescribesDocuments;
-use Ledger\Services\Ledger;
 use Ledger\Support\DocumentNames;
 
 /**
@@ -18,7 +17,6 @@ class LedgerServiceProvider extends ServiceProvider
     {
         $this->mergeConfigFrom(__DIR__.'/../config/ledger.php', 'ledger');
 
-        $this->app->scoped(Ledger::class);
         $this->app->bindIf(DescribesDocuments::class, DocumentNames::class);
     }
 
