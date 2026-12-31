@@ -67,6 +67,24 @@
 
 	let editing = $state(null);
 	let reversing = $state(null);
+
+	$effect.pre(() => {
+		if (data.opening) {
+			editing = data.opening;
+		}
+	});
+
+	/** Closing drops ?new= and ?template= so a reload does not open the entry again. */
+	function close() {
+		editing = null;
+
+		if (page.url.searchParams.has('new') || page.url.searchParams.has('template')) {
+			const url = new URL(page.url);
+			url.searchParams.delete('new');
+			url.searchParams.delete('template');
+			goto(url, { replaceState: true, keepFocus: true, noScroll: true });
+		}
+	}
 	let deleting = $state(null);
 	let busy = $state(false);
 
@@ -220,9 +238,9 @@
 <JournalEntryDrawer
 	entry={editing}
 	accountGroups={list.accounts}
-	onclose={() => (editing = null)}
+	onclose={close}
 	onsaved={async () => {
-		editing = null;
+		close();
 		await invalidateAll();
 	}}
 />
