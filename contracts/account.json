@@ -1,0 +1,28 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/account.json",
+    "title": "Account",
+    "description": "An account in the chart. is_card is a liability money is paid from; its statement and debit days place its direct debits. The chart's rows add balance (a heading's includes everything under it) and mapped, the sources that post to it.",
+    "type": "object",
+    "required": ["id", "code", "name", "type", "parent_id", "is_group", "is_payment_account", "is_card", "statement_day", "debit_day", "debit_month_offset", "debit_working_days", "next_direct_debit", "description", "active"],
+    "additionalProperties": false,
+    "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "code": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "enum": ["asset", "liability", "equity", "income", "expense"] },
+        "parent_id": { "type": ["integer", "null"] },
+        "is_group": { "type": "boolean" },
+        "is_payment_account": { "type": "boolean" },
+        "is_card": { "type": "boolean" },
+        "statement_day": { "type": ["integer", "null"] },
+        "debit_day": { "type": ["integer", "null"] },
+        "debit_month_offset": { "type": ["integer", "null"] },
+        "debit_working_days": { "type": ["integer", "null"] },
+        "next_direct_debit": { "anyOf": [{ "$ref": "https://contracts.local/ledger/date.json" }, { "type": "null" }] },
+        "description": { "type": ["string", "null"] },
+        "active": { "type": "boolean" },
+        "balance": { "$ref": "https://contracts.local/ledger/money.json" },
+        "mapped": { "type": "integer", "minimum": 0 }
+    }
+}

@@ -8,7 +8,7 @@ The repository is private, so add it as a VCS repository:
 
 ```json
 "repositories": [{ "type": "vcs", "url": "https://github.com/ZeeshanX4/ledger" }],
-"require": { "zeeshanx4/ledger": "^0.1" }
+"require": { "zeeshanx4/ledger": "^0.2" }
 ```
 
 The service provider is discovered automatically. The migrations load from the package; run `php artisan migrate`.
@@ -41,17 +41,31 @@ Either set `ledger.routes.enabled` with a prefix and middleware, or mount the ro
 Route::prefix('money')->name('api.money.')->group(fn () => Ledger\LedgerRoutes::register());
 ```
 
-The response shapes are JSON Schemas in `contracts/`.
+The response shapes are JSON Schemas in `contracts/`, with `$id`s under `https://contracts.local/ledger/`.
 
 ## Screens
 
-`resources/svelte` holds the Svelte 5 pages and their API client. The host app must provide these import aliases:
+`resources/svelte` holds the Svelte 5 pages: chart of accounts, account statement, mappings and journal. They import each other through `#ledger/`. Point that alias at the folder in Vite, and let Vite serve files from it:
 
-- `#lib/api/client.js` (`api.get/post/put/delete`)
-- the UI kit under `#lib/ui/`
-- `#routes`
+```js
+resolve: { alias: [{ find: /^#ledger\//, replacement: `${ledgerScreens}/` }] },
+server: { fs: { allow: ['.', ledgerScreens] } }
+```
 
-Then it can mount the pages in its own router.
+They use these from the host app:
+
+- `#lib/api/client.js` (`api.get/post/put/delete`, throwing errors with `status`, `message` and `errors`)
+- `#lib/session/guard.js` (`whileSignedIn`)
+- `#lib/ui/`: `ConfirmDialog`, `DatePicker`, `Drawer`, `Icon`, `Pager`, `PeriodPicker`, `SearchSelect`, `SortHeader`, `StatTile`, `dates.js`, `format.js`, `periods.js`, `sorting.svelte.js` and `toasts.svelte.js`
+- `#routes`, from sveltekit-explicit-routes
+
+With sveltekit-explicit-routes, `routes.js` lists the pages:
+
+```js
+Route.prefix('/money').name('money.').group(ledgerPages(Route, ledgerScreens))
+```
+
+The screens expect the API at `/admin/money` and the pages named `admin.money.*`. Call `configureLedger({ api, routes })` from `#ledger/config.js` if the host put them elsewhere.
 
 ## Configuration
 

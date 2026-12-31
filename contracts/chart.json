@@ -1,0 +1,43 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/chart.json",
+    "title": "Chart of accounts",
+    "description": "Every account with its balance and mapped count, the five kinds in report order with the next free code for each, how many sources still need an account, and whether the host can put direct debits on a calendar.",
+    "type": "object",
+    "required": ["data", "types", "unmapped", "can_schedule_direct_debits"],
+    "additionalProperties": false,
+    "properties": {
+        "data": {
+            "type": "array",
+            "items": {
+                "allOf": [
+                    { "$ref": "https://contracts.local/ledger/account.json" },
+                    {
+                        "type": "object",
+                        "required": ["balance", "mapped"],
+                        "properties": {
+                            "balance": { "$ref": "https://contracts.local/ledger/money.json" },
+                            "mapped": { "type": "integer", "minimum": 0 }
+                        }
+                    }
+                ]
+            }
+        },
+        "types": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["value", "label", "hint", "suggested_code"],
+                "additionalProperties": false,
+                "properties": {
+                    "value": { "enum": ["asset", "liability", "equity", "income", "expense"] },
+                    "label": { "type": "string" },
+                    "hint": { "type": "string" },
+                    "suggested_code": { "type": "string" }
+                }
+            }
+        },
+        "unmapped": { "type": "integer", "minimum": 0 },
+        "can_schedule_direct_debits": { "type": "boolean" }
+    }
+}

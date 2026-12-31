@@ -1,0 +1,11 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/journal-entry-response.json",
+    "title": "Journal entry response",
+    "type": "object",
+    "required": ["data"],
+    "additionalProperties": false,
+    "properties": {
+        "data": { "$ref": "https://contracts.local/ledger/journal-entry.json" }
+    }
+}

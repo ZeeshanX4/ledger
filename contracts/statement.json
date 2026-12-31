@@ -1,0 +1,39 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/statement.json",
+    "title": "Account statement",
+    "description": "One account's lines over a period with a running balance, the balances either side, the period's ins and outs, and the balance across all time to today.",
+    "type": "object",
+    "required": ["account", "period", "opening", "closing", "in", "out", "overall", "lines"],
+    "additionalProperties": false,
+    "properties": {
+        "account": { "$ref": "https://contracts.local/ledger/account.json" },
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "opening": { "$ref": "https://contracts.local/ledger/money.json" },
+        "closing": { "$ref": "https://contracts.local/ledger/money.json" },
+        "in": { "$ref": "https://contracts.local/ledger/money.json" },
+        "out": { "$ref": "https://contracts.local/ledger/money.json" },
+        "overall": { "$ref": "https://contracts.local/ledger/money.json" },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "entry_id", "date", "description", "memo", "party", "reference", "debit", "credit", "balance", "source"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": { "type": "integer", "minimum": 1 },
+                    "entry_id": { "type": "integer", "minimum": 1 },
+                    "date": { "$ref": "https://contracts.local/ledger/date.json" },
+                    "description": { "type": "string" },
+                    "memo": { "type": ["string", "null"] },
+                    "party": { "type": ["string", "null"] },
+                    "reference": { "type": ["string", "null"] },
+                    "debit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "credit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "balance": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "source": { "$ref": "https://contracts.local/ledger/document.json" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/journal-entry.json",
+    "title": "Journal entry",
+    "description": "An entry and its lines. Each line is either a debit (in) or a credit (out); the other side is \"0.00\".",
+    "type": "object",
+    "required": ["id", "entry_date", "description", "reference", "is_manual", "source", "created_by", "lines"],
+    "additionalProperties": false,
+    "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "entry_date": { "$ref": "https://contracts.local/ledger/date.json" },
+        "description": { "type": "string" },
+        "reference": { "type": ["string", "null"] },
+        "is_manual": { "type": "boolean" },
+        "source": { "$ref": "https://contracts.local/ledger/document.json" },
+        "created_by": { "type": ["string", "null"] },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "account_id", "account_code", "account_name", "debit", "credit", "memo"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": { "type": "integer", "minimum": 1 },
+                    "account_id": { "type": "integer", "minimum": 1 },
+                    "account_code": { "type": "string" },
+                    "account_name": { "type": "string" },
+                    "debit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "credit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "memo": { "type": ["string", "null"] }
+                }
+            }
+        }
+    }
+}

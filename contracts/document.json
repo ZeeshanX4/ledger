@@ -1,0 +1,19 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/document.json",
+    "title": "Source document",
+    "description": "The document an entry was posted from, as the host describes it, or null for one written by hand.",
+    "anyOf": [
+        {
+            "type": "object",
+            "required": ["kind", "label", "id"],
+            "additionalProperties": false,
+            "properties": {
+                "kind": { "type": "string" },
+                "label": { "type": "string" },
+                "id": { "type": ["integer", "null"] }
+            }
+        },
+        { "type": "null" }
+    ]
+}

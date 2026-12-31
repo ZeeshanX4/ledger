@@ -1,0 +1,69 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/journal-list.json",
+    "title": "Journal",
+    "description": "A page of entries, totals for the whole filtered period, the filters applied, and the postable accounts grouped for the entry form.",
+    "type": "object",
+    "required": ["data", "meta", "totals", "period", "filters", "accounts"],
+    "additionalProperties": false,
+    "properties": {
+        "data": { "type": "array", "items": { "$ref": "https://contracts.local/ledger/journal-entry.json" } },
+        "meta": {
+            "type": "object",
+            "required": ["page", "last_page", "per_page", "total"],
+            "additionalProperties": false,
+            "properties": {
+                "page": { "type": "integer", "minimum": 1 },
+                "last_page": { "type": "integer", "minimum": 1 },
+                "per_page": { "type": "integer", "minimum": 1 },
+                "total": { "type": "integer", "minimum": 0 }
+            }
+        },
+        "totals": {
+            "type": "object",
+            "required": ["entries", "manual", "debits"],
+            "additionalProperties": false,
+            "properties": {
+                "entries": { "type": "integer", "minimum": 0 },
+                "manual": { "type": "integer", "minimum": 0 },
+                "debits": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        },
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "filters": {
+            "type": "object",
+            "required": ["show", "search", "sort", "direction"],
+            "additionalProperties": false,
+            "properties": {
+                "show": { "enum": ["all", "manual", "derived"] },
+                "search": { "type": "string" },
+                "sort": { "enum": ["date", "description"] },
+                "direction": { "enum": ["asc", "desc"] }
+            }
+        },
+        "accounts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["label", "options"],
+                "additionalProperties": false,
+                "properties": {
+                    "label": { "type": "string" },
+                    "options": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["id", "code", "name"],
+                            "additionalProperties": false,
+                            "properties": {
+                                "id": { "type": "integer", "minimum": 1 },
+                                "code": { "type": "string" },
+                                "name": { "type": "string" }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

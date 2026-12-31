@@ -28,7 +28,7 @@ class JournalEntryRequest extends FormRequest
             'description' => ['required', 'string', 'max:255'],
             'reference' => ['nullable', 'string', 'max:100'],
             'lines' => ['required', 'array', 'min:2'],
-            'lines.*.account_id' => ['required', 'integer', Rule::exists('accounts', 'id')->where('is_group', false)],
+            'lines.*.account_id' => ['required', 'integer', Rule::exists('accounts', 'id')->where('is_group', 0)],
             'lines.*.debit' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
             'lines.*.credit' => ['nullable', 'numeric', 'min:0', 'max:99999999.99'],
             'lines.*.memo' => ['nullable', 'string', 'max:255'],

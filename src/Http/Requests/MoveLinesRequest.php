@@ -29,7 +29,7 @@ class MoveLinesRequest extends FormRequest
             'destination_id' => [
                 'required',
                 'integer',
-                Rule::exists('accounts', 'id')->where('type', $account->type->value)->where('is_group', false),
+                Rule::exists('accounts', 'id')->where('type', $account->type->value)->where('is_group', 0),
                 Rule::notIn([$account->id]),
             ],
         ];

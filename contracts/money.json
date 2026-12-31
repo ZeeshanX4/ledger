@@ -1,0 +1,8 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/money.json",
+    "title": "Money",
+    "description": "An amount as a string with two decimal places, such as \"12.50\" or \"-3.00\". Never a float.",
+    "type": "string",
+    "pattern": "^-?[0-9]+\\.[0-9]{2}$"
+}

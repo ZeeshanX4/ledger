@@ -1,0 +1,13 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/period.json",
+    "title": "Period",
+    "description": "The days a screen covers, both ends included.",
+    "type": "object",
+    "required": ["from", "to"],
+    "additionalProperties": false,
+    "properties": {
+        "from": { "$ref": "https://contracts.local/ledger/date.json" },
+        "to": { "$ref": "https://contracts.local/ledger/date.json" }
+    }
+}

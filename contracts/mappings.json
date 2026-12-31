@@ -1,0 +1,56 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/mappings.json",
+    "title": "Account mappings",
+    "description": "Every posting source the host registered, grouped, with the label and allowed kinds for each side it posts (null when it does not post that side) and the accounts chosen; the postable accounts; and the keys of sources still missing an account.",
+    "type": "object",
+    "required": ["groups", "accounts", "unmapped"],
+    "additionalProperties": false,
+    "properties": {
+        "groups": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["label", "sources"],
+                "additionalProperties": false,
+                "properties": {
+                    "label": { "type": "string" },
+                    "sources": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["key", "label", "hint", "debit", "credit", "debit_types", "credit_types", "debit_account_id", "credit_account_id"],
+                            "additionalProperties": false,
+                            "properties": {
+                                "key": { "type": "string" },
+                                "label": { "type": "string" },
+                                "hint": { "type": ["string", "null"] },
+                                "debit": { "type": ["string", "null"] },
+                                "credit": { "type": ["string", "null"] },
+                                "debit_types": { "type": "array", "items": { "enum": ["asset", "liability", "equity", "income", "expense"] } },
+                                "credit_types": { "type": "array", "items": { "enum": ["asset", "liability", "equity", "income", "expense"] } },
+                                "debit_account_id": { "type": ["integer", "null"] },
+                                "credit_account_id": { "type": ["integer", "null"] }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "accounts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "code", "name", "type"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": { "type": "integer", "minimum": 1 },
+                    "code": { "type": "string" },
+                    "name": { "type": "string" },
+                    "type": { "enum": ["asset", "liability", "equity", "income", "expense"] }
+                }
+            }
+        },
+        "unmapped": { "type": "array", "items": { "type": "string" } }
+    }
+}
