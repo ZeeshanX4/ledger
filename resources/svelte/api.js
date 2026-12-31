@@ -108,6 +108,22 @@ export const journal = {
 	}
 };
 
+export const templates = {
+	/** The templates of one kind, by name. */
+	async list(kind) {
+		return (await api.get(at(`/templates${query({ kind })}`))).data;
+	},
+
+	/** Saves under a name, replacing one of the same kind and name. */
+	async save(input) {
+		return (await api.post(at('/templates'), input)).data;
+	},
+
+	async remove(id) {
+		await api.delete(at(`/templates/${id}`));
+	}
+};
+
 /** The journal's filters as the address carries them. */
 export function journalFiltersFrom(url) {
 	const get = (key) => url.searchParams.get(key) ?? undefined;

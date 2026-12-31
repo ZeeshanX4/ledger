@@ -1,0 +1,18 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/template.json",
+    "title": "Memorised template",
+    "description": "A form kept under a name. payload is the form's own fields, whatever its kind; amount is what it comes to (\"0.00\" when saved without figures) and accounts the names of the accounts it uses.",
+    "type": "object",
+    "required": ["id", "kind", "name", "description", "amount", "accounts", "payload"],
+    "additionalProperties": false,
+    "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "kind": { "type": "string" },
+        "name": { "type": "string" },
+        "description": { "type": ["string", "null"] },
+        "amount": { "$ref": "https://contracts.local/ledger/money.json" },
+        "accounts": { "type": "array", "items": { "type": "string" } },
+        "payload": { "type": "object" }
+    }
+}

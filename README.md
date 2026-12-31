@@ -67,6 +67,22 @@ Route.prefix('/money').name('money.').group(ledgerPages(Route, ledgerScreens))
 
 The screens expect the API at `/admin/money` and the pages named `admin.money.*`. Call `configureLedger({ api, routes })` from `#ledger/config.js` if the host put them elsewhere.
 
+To let the journal and statements open the document behind an entry, pass `documentLink`: it gets the `{ kind, label, id }` your `DescribesDocuments` gives and returns an address, or null.
+
+```js
+configureLedger({ documentLink: (source) => (source.kind === 'expense' ? `/admin/expenses?expense=${source.id}` : null) });
+```
+
+### Templates
+
+`components/Templates.svelte` keeps any form under a name to fill it in again later. The journal entry form uses it with kind `journal`; a host form can use its own kind:
+
+```svelte
+<Templates kind="expense" current={() => form} onuse={(payload) => Object.assign(form, payload)} />
+```
+
+They are stored in `memorised_transactions` through the `templates` endpoints, and never post anything themselves.
+
 ## Configuration
 
 `php artisan vendor:publish --tag=ledger-config` copies `config/ledger.php`. It holds the locked period (`LEDGER_LOCKED_UNTIL`), the rounding tolerance, the models and the routes.

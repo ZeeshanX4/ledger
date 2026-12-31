@@ -7,6 +7,7 @@
 	 */
 	import { accounts as accountsApi, journal } from '#ledger/api.js';
 	import AccountDrawer from '#ledger/components/AccountDrawer.svelte';
+	import Templates from '#ledger/components/Templates.svelte';
 	import DatePicker from '#lib/ui/DatePicker.svelte';
 	import Drawer from '#lib/ui/Drawer.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -86,6 +87,30 @@
 		}
 	}
 
+	/** The form as a template keeps it: everything but the date. */
+	function templatePayload() {
+		return {
+			description: form.description,
+			reference: form.reference,
+			lines: form.lines.map((line) => ({ account_id: line.account_id, memo: line.memo, debit: line.debit || null, credit: line.credit || null }))
+		};
+	}
+
+	/** Fills the form from a template, keeping today's date. */
+	function useTemplate(payload) {
+		form.description = payload.description ?? '';
+		form.reference = payload.reference ?? '';
+
+		const lines = (payload.lines ?? []).map((line) => ({
+			account_id: line.account_id ?? null,
+			memo: line.memo ?? '',
+			debit: line.debit ?? '',
+			credit: line.credit ?? ''
+		}));
+
+		form.lines = lines.length >= 2 ? lines : [...lines, ...Array.from({ length: 2 - lines.length }, blankLine)];
+	}
+
 	function lineError(index) {
 		return errors[`lines.${index}.account_id`]?.[0] ?? errors[`lines.${index}.debit`]?.[0] ?? errors[`lines.${index}.credit`]?.[0] ?? null;
 	}
@@ -154,6 +179,9 @@
 	onclose={() => !saving && newAccount === null && onclose()}
 >
 	<form id="journal-form" class="form-stack" onsubmit={save} novalidate>
+		<div class="template-bar">
+			<Templates kind="journal" current={templatePayload} onuse={useTemplate} />
+		</div>
 		<div class="heading-fields">
 			<div class="field">
 				<label class="label" for="journal-date">Date</label>
@@ -231,6 +259,12 @@
 {/if}
 
 <style>
+	.template-bar {
+		display: flex;
+		justify-content: flex-end;
+		margin-bottom: -0.5rem;
+	}
+
 	.heading-fields {
 		display: grid;
 		grid-template-columns: 1fr 1fr;

@@ -170,6 +170,8 @@
 						<td class="cell-actions">
 							{#if entry.is_manual}
 								<button type="button" class="icon-btn" aria-label="Edit entry" title="Edit" onclick={() => (editing = entry)}><Icon name="pencil" size={16} /></button>
+							{:else if entry.source && ledger.documentLink(entry.source)}
+								<a class="icon-btn" href={ledger.documentLink(entry.source)} aria-label="Open the {entry.source.label}" title="Opens the {entry.source.label} this came from"><Icon name="pencil" size={16} /></a>
 							{/if}
 							<button type="button" class="btn btn-ghost btn-sm" onclick={() => (reversing = entry)}>Reverse</button>
 							<button

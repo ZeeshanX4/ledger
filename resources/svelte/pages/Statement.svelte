@@ -97,7 +97,15 @@
 							{line.description}
 							{#if line.memo}<span class="cell-sub">{line.memo}</span>{/if}
 							{#if line.party}<span class="cell-sub">{line.party}</span>{/if}
-							{#if line.source}<span class="cell-sub">From {line.source.label}</span>{/if}
+							{#if line.source}
+								<span class="cell-sub">
+									{#if ledger.documentLink(line.source)}
+										<a class="source" href={ledger.documentLink(line.source)}>From {line.source.label}</a>
+									{:else}
+										From {line.source.label}
+									{/if}
+								</span>
+							{/if}
 						</td>
 						<td class="cell-soft">{line.reference ?? '—'}</td>
 						<td class="cell-num">{Number(line.debit) > 0 ? money(line.debit) : ''}</td>
@@ -144,6 +152,14 @@
 	}
 
 	.overall strong {
+		color: var(--fg);
+	}
+
+	.source {
+		color: inherit;
+	}
+
+	.source:hover {
 		color: var(--fg);
 	}
 

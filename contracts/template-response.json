@@ -1,0 +1,11 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/template-response.json",
+    "title": "Memorised template response",
+    "type": "object",
+    "required": ["data"],
+    "additionalProperties": false,
+    "properties": {
+        "data": { "$ref": "https://contracts.local/ledger/template.json" }
+    }
+}

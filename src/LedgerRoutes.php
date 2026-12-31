@@ -7,6 +7,7 @@ use Ledger\Http\Controllers\AccountController;
 use Ledger\Http\Controllers\JournalController;
 use Ledger\Http\Controllers\MappingController;
 use Ledger\Http\Controllers\StatementController;
+use Ledger\Http\Controllers\TemplateController;
 
 /**
  * The ledger's JSON API. Call register() inside a route group that sets
@@ -35,5 +36,9 @@ final class LedgerRoutes
         Route::put('journal/{entry}', [JournalController::class, 'update'])->name('journal.update');
         Route::delete('journal/{entry}', [JournalController::class, 'destroy'])->name('journal.destroy');
         Route::post('journal/{entry}/reverse', [JournalController::class, 'reverse'])->name('journal.reverse');
+
+        Route::get('templates', [TemplateController::class, 'index'])->name('templates.index');
+        Route::post('templates', [TemplateController::class, 'store'])->name('templates.store');
+        Route::delete('templates/{template}', [TemplateController::class, 'destroy'])->name('templates.destroy');
     }
 }
