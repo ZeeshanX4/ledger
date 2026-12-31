@@ -23,6 +23,9 @@
 
 	let { data } = $props();
 
+	/* The host's own header actions, if it gave any. */
+	const Actions = ledger.bankActions;
+
 	let statement = $derived(data.statement);
 	let search = $state('');
 	let ticking = $state(null);
@@ -117,6 +120,9 @@
 		<h1 class="page-title">Bank</h1>
 		<p class="page-description">Each account as its own statement shows it. Tick a line once it matches the real one.</p>
 	</div>
+	{#if Actions}
+		<div class="page-actions"><Actions /></div>
+	{/if}
 </header>
 
 {#if tabs.length > 0}<Tabs {tabs} label="Bank" />{/if}

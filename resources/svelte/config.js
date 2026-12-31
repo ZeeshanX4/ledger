@@ -23,7 +23,15 @@ export const ledger = {
 	 *
 	 * @type {{ route: string, label: string }[]}
 	 */
-	bankTabs: []
+	bankTabs: [],
+
+	/**
+	 * A component of the host's shown in the bank statement's header, for
+	 * its own actions there, such as starting an entry. Null shows none.
+	 *
+	 * @type {import('svelte').Component | null}
+	 */
+	bankActions: null
 };
 
 /** @param {Partial<typeof ledger>} settings */
