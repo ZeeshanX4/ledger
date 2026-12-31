@@ -1,0 +1,25 @@
+{
+    "name": "zeeshanx4/ledger",
+    "description": "A double-entry ledger for Laravel: chart of accounts, journal entries, posting from documents through mappings, and financial reports, with a JSON API and Svelte screens.",
+    "type": "library",
+    "license": "proprietary",
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^13.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ledger\\": "src/",
+            "Ledger\\Database\\Factories\\": "database/factories/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ledger\\LedgerServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
