@@ -160,8 +160,8 @@ class CashMovements
      */
     public function owed(?string $to = null): array
     {
-        $payables = Account::query()->where('code', '2000')->first();
-        $wages = Account::query()->where('code', '2100')->first();
+        $payables = $this->ledger->accountFor('system.accounts_payable', 'credit') ?? Account::query()->where('code', '2000')->first();
+        $wages = $this->ledger->accountFor('system.wages_payable', 'credit') ?? Account::query()->where('code', '2100')->first();
 
         $cards = Account::query()->active()
             ->where('is_payment_account', true)

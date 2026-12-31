@@ -1,0 +1,35 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/profit-and-loss.json",
+    "title": "Profit and loss",
+    "description": "Income and costs over a period, each top-level account with its children, balances rolled up. margin is profit as a percentage of income, null with no income.",
+    "type": "object",
+    "required": ["period", "income", "expenses", "total_income", "total_expenses", "profit", "margin"],
+    "additionalProperties": false,
+    "$defs": {
+        "line": {
+            "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+            "type": "object",
+            "required": ["balance"],
+            "properties": { "balance": { "$ref": "https://contracts.local/ledger/money.json" } }
+        },
+        "tree": {
+            "type": "array",
+            "items": {
+                "allOf": [{ "$ref": "#/$defs/line" }],
+                "type": "object",
+                "required": ["children"],
+                "properties": { "children": { "type": "array", "items": { "$ref": "#/$defs/line" } } }
+            }
+        }
+    },
+    "properties": {
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "income": { "$ref": "#/$defs/tree" },
+        "expenses": { "$ref": "#/$defs/tree" },
+        "total_income": { "$ref": "https://contracts.local/ledger/money.json" },
+        "total_expenses": { "$ref": "https://contracts.local/ledger/money.json" },
+        "profit": { "$ref": "https://contracts.local/ledger/money.json" },
+        "margin": { "type": ["number", "null"] }
+    }
+}

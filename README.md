@@ -45,7 +45,7 @@ The response shapes are JSON Schemas in `contracts/`, with `$id`s under `https:/
 
 ## Screens
 
-`resources/svelte` holds the Svelte 5 pages: chart of accounts, account statement, mappings and journal. They import each other through `#ledger/`. Point that alias at the folder in Vite, and let Vite serve files from it:
+`resources/svelte` holds the Svelte 5 pages: chart of accounts, account statement, mappings, journal, bank statement with reconciling, and the reports (profit and loss, balance sheet, trial balance, cash flow statement and cash analysis). They import each other through `#ledger/`. Point that alias at the folder in Vite, and let Vite serve files from it:
 
 ```js
 resolve: { alias: [{ find: /^#ledger\//, replacement: `${ledgerScreens}/` }] },
@@ -56,7 +56,7 @@ They use these from the host app:
 
 - `#lib/api/client.js` (`api.get/post/put/delete`, throwing errors with `status`, `message` and `errors`)
 - `#lib/session/guard.js` (`whileSignedIn`)
-- `#lib/ui/`: `ConfirmDialog`, `DatePicker`, `Drawer`, `Icon`, `Pager`, `PeriodPicker`, `SearchSelect`, `SortHeader`, `StatTile`, `dates.js`, `format.js`, `periods.js`, `sorting.svelte.js` and `toasts.svelte.js`
+- `#lib/ui/`: `ConfirmDialog`, `DatePicker`, `Drawer`, `Icon`, `Pager`, `PeriodPicker`, `SearchSelect`, `SortHeader`, `StatTile`, `Tabs` (`tabs: [{ href, label, current, badge? }]`, `label`), `dates.js`, `format.js`, `periods.js`, `sorting.svelte.js` and `toasts.svelte.js`
 - `#routes`, from sveltekit-explicit-routes
 
 With sveltekit-explicit-routes, `routes.js` lists the pages:
@@ -72,6 +72,14 @@ To let the journal and statements open the document behind an entry, pass `docum
 ```js
 configureLedger({ documentLink: (source) => (source.kind === 'expense' ? `/admin/expenses?expense=${source.id}` : null) });
 ```
+
+The bank statement can show tabs for the host's own bank screens, such as receipts and payments. Pass them as route names and labels, the statement's own route included; the chosen account and period carry across:
+
+```js
+configureLedger({ bankTabs: [{ route: 'admin.money.bank', label: 'Statement' }, { route: 'admin.money.bank-receipts', label: 'Receipts' }] });
+```
+
+The reports read accounts payable and wages owed from the `system.accounts_payable` and `system.wages_payable` mappings, falling back to accounts coded 2000 and 2100.
 
 ### Templates
 

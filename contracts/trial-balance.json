@@ -1,0 +1,27 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/trial-balance.json",
+    "title": "Trial balance",
+    "description": "Every account with movement in the period, net in the column it leans to. The two totals agree when the books are sound.",
+    "type": "object",
+    "required": ["period", "rows", "debits", "credits"],
+    "additionalProperties": false,
+    "properties": {
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "rows": {
+            "type": "array",
+            "items": {
+                "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+                "type": "object",
+                "required": ["type", "debit", "credit"],
+                "properties": {
+                    "type": { "enum": ["asset", "liability", "equity", "income", "expense"] },
+                    "debit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "credit": { "$ref": "https://contracts.local/ledger/money.json" }
+                }
+            }
+        },
+        "debits": { "$ref": "https://contracts.local/ledger/money.json" },
+        "credits": { "$ref": "https://contracts.local/ledger/money.json" }
+    }
+}

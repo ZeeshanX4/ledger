@@ -1,0 +1,13 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/report-account.json",
+    "title": "Account on a report",
+    "description": "The account a report line is about.",
+    "type": "object",
+    "required": ["id", "code", "name"],
+    "properties": {
+        "id": { "type": "integer", "minimum": 1 },
+        "code": { "type": "string" },
+        "name": { "type": "string" }
+    }
+}

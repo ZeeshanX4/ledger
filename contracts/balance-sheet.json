@@ -1,0 +1,67 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/balance-sheet.json",
+    "title": "Balance sheet",
+    "description": "What the business owns and owes at opening_date (the day before the period) and at its end. balances.difference is assets less liabilities, equity and profit to date: nothing when the books agree.",
+    "type": "object",
+    "required": ["period", "opening_date", "assets", "liabilities", "equity", "totals", "balances"],
+    "additionalProperties": false,
+    "$defs": {
+        "line": {
+            "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+            "type": "object",
+            "required": ["opening", "closing", "movement"],
+            "properties": {
+                "opening": { "$ref": "https://contracts.local/ledger/money.json" },
+                "closing": { "$ref": "https://contracts.local/ledger/money.json" },
+                "movement": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        },
+        "tree": {
+            "type": "array",
+            "items": {
+                "allOf": [{ "$ref": "#/$defs/line" }],
+                "type": "object",
+                "required": ["children"],
+                "properties": { "children": { "type": "array", "items": { "$ref": "#/$defs/line" } } }
+            }
+        },
+        "pair": {
+            "type": "object",
+            "required": ["opening", "closing"],
+            "additionalProperties": false,
+            "properties": {
+                "opening": { "$ref": "https://contracts.local/ledger/money.json" },
+                "closing": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        }
+    },
+    "properties": {
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "opening_date": { "$ref": "https://contracts.local/ledger/date.json" },
+        "assets": { "$ref": "#/$defs/tree" },
+        "liabilities": { "$ref": "#/$defs/tree" },
+        "equity": { "$ref": "#/$defs/tree" },
+        "totals": {
+            "type": "object",
+            "required": ["assets", "liabilities", "equity", "profit"],
+            "additionalProperties": false,
+            "properties": {
+                "assets": { "$ref": "#/$defs/pair" },
+                "liabilities": { "$ref": "#/$defs/pair" },
+                "equity": { "$ref": "#/$defs/pair" },
+                "profit": { "$ref": "#/$defs/pair" }
+            }
+        },
+        "balances": {
+            "type": "object",
+            "required": ["assets", "claims", "difference"],
+            "additionalProperties": false,
+            "properties": {
+                "assets": { "$ref": "https://contracts.local/ledger/money.json" },
+                "claims": { "$ref": "https://contracts.local/ledger/money.json" },
+                "difference": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        }
+    }
+}

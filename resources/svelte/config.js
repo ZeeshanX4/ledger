@@ -14,7 +14,16 @@ export const ledger = {
 	 *
 	 * @type {(source: { kind: string, label: string, id: number | null }) => string | null}
 	 */
-	documentLink: () => null
+	documentLink: () => null,
+
+	/**
+	 * Tabs shown above the bank statement, as route names and labels: the
+	 * statement's own route (routes + 'bank') and the host's other bank
+	 * screens. Empty shows none.
+	 *
+	 * @type {{ route: string, label: string }[]}
+	 */
+	bankTabs: []
 };
 
 /** @param {Partial<typeof ledger>} settings */

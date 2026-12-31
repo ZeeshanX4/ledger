@@ -1,0 +1,51 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/cash-flow-statement.json",
+    "title": "Cash flow statement",
+    "description": "Where cash and bank money came from and went over a period, by section and account, split between cash and bank. position is what they held the day before the period and at its end; card_spending what went on credit cards instead.",
+    "type": "object",
+    "required": ["period", "sections", "net", "position", "card_spending"],
+    "additionalProperties": false,
+    "$defs": {
+        "split": {
+            "type": "object",
+            "required": ["cash", "bank", "total"],
+            "properties": {
+                "cash": { "$ref": "https://contracts.local/ledger/money.json" },
+                "bank": { "$ref": "https://contracts.local/ledger/money.json" },
+                "total": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        }
+    },
+    "properties": {
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "sections": {
+            "type": "array",
+            "items": {
+                "allOf": [{ "$ref": "#/$defs/split" }],
+                "type": "object",
+                "required": ["key", "title", "rows"],
+                "properties": {
+                    "key": { "enum": ["customers", "suppliers", "operating", "other"] },
+                    "title": { "type": "string" },
+                    "rows": {
+                        "type": "array",
+                        "items": { "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }, { "$ref": "#/$defs/split" }] }
+                    }
+                }
+            }
+        },
+        "net": { "$ref": "#/$defs/split" },
+        "position": {
+            "type": "object",
+            "required": ["opening", "closing", "movement"],
+            "additionalProperties": false,
+            "properties": {
+                "opening": { "$ref": "#/$defs/split" },
+                "closing": { "$ref": "#/$defs/split" },
+                "movement": { "$ref": "#/$defs/split" }
+            }
+        },
+        "card_spending": { "$ref": "https://contracts.local/ledger/money.json" }
+    }
+}

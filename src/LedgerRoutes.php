@@ -4,8 +4,10 @@ namespace Ledger;
 
 use Illuminate\Support\Facades\Route;
 use Ledger\Http\Controllers\AccountController;
+use Ledger\Http\Controllers\BankController;
 use Ledger\Http\Controllers\JournalController;
 use Ledger\Http\Controllers\MappingController;
+use Ledger\Http\Controllers\ReportController;
 use Ledger\Http\Controllers\StatementController;
 use Ledger\Http\Controllers\TemplateController;
 
@@ -36,6 +38,15 @@ final class LedgerRoutes
         Route::put('journal/{entry}', [JournalController::class, 'update'])->name('journal.update');
         Route::delete('journal/{entry}', [JournalController::class, 'destroy'])->name('journal.destroy');
         Route::post('journal/{entry}/reverse', [JournalController::class, 'reverse'])->name('journal.reverse');
+
+        Route::get('reports/profit-and-loss', [ReportController::class, 'profitAndLoss'])->name('reports.profit-and-loss');
+        Route::get('reports/balance-sheet', [ReportController::class, 'balanceSheet'])->name('reports.balance-sheet');
+        Route::get('reports/trial-balance', [ReportController::class, 'trialBalance'])->name('reports.trial-balance');
+        Route::get('reports/cash-flow-statement', [ReportController::class, 'cashFlowStatement'])->name('reports.cash-flow-statement');
+        Route::get('reports/cash-analysis', [ReportController::class, 'cashAnalysis'])->name('reports.cash-analysis');
+
+        Route::get('bank', [BankController::class, 'show'])->name('bank.show');
+        Route::post('lines/{line}/reconcile', [BankController::class, 'reconcile'])->name('lines.reconcile');
 
         Route::get('templates', [TemplateController::class, 'index'])->name('templates.index');
         Route::post('templates', [TemplateController::class, 'store'])->name('templates.store');

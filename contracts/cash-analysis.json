@@ -1,0 +1,81 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/cash-analysis.json",
+    "title": "Cash analysis",
+    "description": "Each cash and bank account explained by the accounts that moved it (unexplained should be nothing), what was sold against what arrived as cash, and what is still owed either way. net_position is what is held plus owed to the business, less what it owes.",
+    "type": "object",
+    "required": ["period", "accounts", "sales", "owed", "total_held", "net_position", "ties_out"],
+    "additionalProperties": false,
+    "$defs": {
+        "counter": {
+            "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+            "type": "object",
+            "required": ["amount"],
+            "properties": { "amount": { "$ref": "https://contracts.local/ledger/money.json" } }
+        },
+        "named": {
+            "type": "object",
+            "required": ["name", "amount"],
+            "additionalProperties": false,
+            "properties": { "name": { "type": "string" }, "amount": { "$ref": "https://contracts.local/ledger/money.json" } }
+        }
+    },
+    "properties": {
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "accounts": {
+            "type": "array",
+            "items": {
+                "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+                "type": "object",
+                "required": ["opening", "closing", "in", "out", "total_in", "total_out", "unexplained"],
+                "properties": {
+                    "opening": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "closing": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "in": { "type": "array", "items": { "$ref": "#/$defs/counter" } },
+                    "out": { "type": "array", "items": { "$ref": "#/$defs/counter" } },
+                    "total_in": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "total_out": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "unexplained": { "$ref": "https://contracts.local/ledger/money.json" }
+                }
+            }
+        },
+        "sales": {
+            "type": "object",
+            "required": ["rows", "earned", "in_cash"],
+            "additionalProperties": false,
+            "properties": {
+                "rows": {
+                    "type": "array",
+                    "items": {
+                        "allOf": [{ "$ref": "https://contracts.local/ledger/report-account.json" }],
+                        "type": "object",
+                        "required": ["earned", "in_cash"],
+                        "properties": {
+                            "earned": { "$ref": "https://contracts.local/ledger/money.json" },
+                            "in_cash": { "$ref": "https://contracts.local/ledger/money.json" }
+                        }
+                    }
+                },
+                "earned": { "$ref": "https://contracts.local/ledger/money.json" },
+                "in_cash": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        },
+        "owed": {
+            "type": "object",
+            "required": ["suppliers", "employees", "owed_to_you", "payables", "wages", "cards", "receivables"],
+            "additionalProperties": false,
+            "properties": {
+                "suppliers": { "type": "array", "items": { "$ref": "#/$defs/named" } },
+                "employees": { "type": "array", "items": { "$ref": "#/$defs/named" } },
+                "owed_to_you": { "type": "array", "items": { "$ref": "#/$defs/counter" } },
+                "payables": { "$ref": "https://contracts.local/ledger/money.json" },
+                "wages": { "$ref": "https://contracts.local/ledger/money.json" },
+                "cards": { "$ref": "https://contracts.local/ledger/money.json" },
+                "receivables": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        },
+        "total_held": { "$ref": "https://contracts.local/ledger/money.json" },
+        "net_position": { "$ref": "https://contracts.local/ledger/money.json" },
+        "ties_out": { "type": "boolean" }
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://contracts.local/ledger/bank.json",
+    "title": "Bank statement",
+    "description": "One bank, cash or card account alone (not its pots) over a period, newest line first. today is what it holds today; post_dated is what is dated after today. account is null when there are no payment accounts, and the rest is then left out.",
+    "type": "object",
+    "required": ["accounts", "account", "period"],
+    "additionalProperties": false,
+    "$defs": {
+        "choice": {
+            "type": "object",
+            "required": ["id", "code", "name"],
+            "additionalProperties": false,
+            "properties": {
+                "id": { "type": "integer", "minimum": 1 },
+                "code": { "type": "string" },
+                "name": { "type": "string" }
+            }
+        }
+    },
+    "properties": {
+        "accounts": { "type": "array", "items": { "$ref": "#/$defs/choice" } },
+        "account": { "oneOf": [{ "$ref": "#/$defs/choice" }, { "type": "null" }] },
+        "period": { "$ref": "https://contracts.local/ledger/period.json" },
+        "opening": { "$ref": "https://contracts.local/ledger/money.json" },
+        "closing": { "$ref": "https://contracts.local/ledger/money.json" },
+        "in": { "$ref": "https://contracts.local/ledger/money.json" },
+        "out": { "$ref": "https://contracts.local/ledger/money.json" },
+        "today": { "$ref": "https://contracts.local/ledger/money.json" },
+        "post_dated": { "$ref": "https://contracts.local/ledger/money.json" },
+        "reconciliation": {
+            "type": "object",
+            "required": ["done", "total", "cleared", "outstanding"],
+            "additionalProperties": false,
+            "properties": {
+                "done": { "type": "integer", "minimum": 0 },
+                "total": { "type": "integer", "minimum": 0 },
+                "cleared": { "$ref": "https://contracts.local/ledger/money.json" },
+                "outstanding": { "$ref": "https://contracts.local/ledger/money.json" }
+            }
+        },
+        "pots": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "name", "balance"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": { "type": "integer", "minimum": 1 },
+                    "name": { "type": "string" },
+                    "balance": { "$ref": "https://contracts.local/ledger/money.json" }
+                }
+            }
+        },
+        "lines": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["id", "entry_id", "date", "description", "memo", "party", "reference", "debit", "credit", "balance", "reconciled", "is_manual", "source"],
+                "additionalProperties": false,
+                "properties": {
+                    "id": { "type": "integer", "minimum": 1 },
+                    "entry_id": { "type": "integer", "minimum": 1 },
+                    "date": { "$ref": "https://contracts.local/ledger/date.json" },
+                    "description": { "type": "string" },
+                    "memo": { "type": ["string", "null"] },
+                    "party": { "type": ["string", "null"] },
+                    "reference": { "type": ["string", "null"] },
+                    "debit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "credit": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "balance": { "$ref": "https://contracts.local/ledger/money.json" },
+                    "reconciled": { "type": "boolean" },
+                    "is_manual": { "type": "boolean" },
+                    "source": { "$ref": "https://contracts.local/ledger/document.json" }
+                }
+            }
+        }
+    }
+}

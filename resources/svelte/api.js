@@ -4,6 +4,7 @@
  */
 import { api } from '#lib/api/client.js';
 import { ledger } from '#ledger/config.js';
+import { periodFrom, presetPeriod } from '#lib/ui/periods.js';
 
 const at = (path) => `${ledger.api}${path}`;
 
@@ -107,6 +108,46 @@ export const journal = {
 		return api.delete(at(`/journal/${id}`));
 	}
 };
+
+export const bank = {
+	/** One payment account's statement: { accounts, account, period, lines, reconciliation, pots, ... } */
+	async statement(filters = {}, { fetch } = {}) {
+		return api.get(at(`/bank${query(filters)}`), { fetch });
+	},
+
+	/** Ticks a line off against the real statement, or unticks it. */
+	async reconcile(lineId) {
+		return (await api.post(at(`/lines/${lineId}/reconcile`))).reconciled;
+	}
+};
+
+/** The financial statements: each takes { from, to }, and ?all=1 where it can hide empty accounts. */
+export const reports = {
+	async profitAndLoss(filters = {}, { fetch } = {}) {
+		return api.get(at(`/reports/profit-and-loss${query(filters)}`), { fetch });
+	},
+
+	async balanceSheet(filters = {}, { fetch } = {}) {
+		return api.get(at(`/reports/balance-sheet${query(filters)}`), { fetch });
+	},
+
+	async trialBalance(filters = {}, { fetch } = {}) {
+		return api.get(at(`/reports/trial-balance${query(filters)}`), { fetch });
+	},
+
+	async cashFlowStatement(filters = {}, { fetch } = {}) {
+		return api.get(at(`/reports/cash-flow-statement${query(filters)}`), { fetch });
+	},
+
+	async cashAnalysis(filters = {}, { fetch } = {}) {
+		return api.get(at(`/reports/cash-analysis${query(filters)}`), { fetch });
+	}
+};
+
+/** The period in the address, or the given preset when there is none. */
+export function reportPeriod(url, preset) {
+	return url.searchParams.has('from') || !preset ? periodFrom(url) : presetPeriod(preset);
+}
 
 export const templates = {
 	/** The templates of one kind, by name. */
